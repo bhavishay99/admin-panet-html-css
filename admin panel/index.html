@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 25px 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    background: #2563eb;
+}
+
+/* Main Content */
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #172554;
+}
+
+.admin {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Dashboard Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.card h1 {
+    color: #2563eb;
+    font-size: 32px;
+}
+
+/* Table */
+.table-box {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eff6ff;
+    color: #172554;
+}
+
+.status {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .main {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 5px;
+    }
+
+    .sidebar h2 {
+        font-size: 12px;
+    }
+
+    .sidebar ul li {
+        font-size: 11px;
+        padding: 12px 3px;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>ADMIN</h2>
+
+    <ul>
+        <li>🏠 Dashboard</li>
+        <li>👥 Users</li>
+        <li>📦 Products</li>
+        <li>📊 Analytics</li>
+        <li>⚙️ Settings</li>
+        <li>🚪 Logout</li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <h1>Dashboard</h1>
+        <div class="admin">Admin Profile 👤</div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Users</h3>
+            <h1>1,250</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <h1>450</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <h1>₹85,000</h1>
+        </div>
+
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-box">
+
+        <h2>Recent Users</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>01</td>
+                <td>Rahul</td>
+                <td>rahul@gmail.com</td>
+                <td><span class="status">Active</span></td>
+            </tr>
+
+            <tr>
+                <td>02</td>
+                <td>Aman</td>
+                <td>aman@gmail.com</td>
+                <td><span class="status">Active</span></td>
+            </tr>
+
+            <tr>
+                <td>03</td>
+                <td>Rohit</td>
+                <td>rohit@gmail.com</td>
+                <td><span class="status">Active</span></td>
+            </tr>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
